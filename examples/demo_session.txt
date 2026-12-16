@@ -1,0 +1,63 @@
+DayPilot demo session. Demo mode: local brain, no model key set, nothing leaves this machine.
+
+You: add task write the project report for 90 minutes high priority
+  Understood: You want a 90 minute high priority task added.
+  Plan: call add_task with {'title': 'write the project report', 'minutes': 90, 'priority': 'high'}.
+  Tool add_task finished.
+Added task 1: write the project report (90 minutes, high priority).
+
+You: add task review pull requests for 45 minutes medium priority
+  Understood: You want a 45 minute medium priority task added.
+  Plan: call add_task with {'title': 'review pull requests', 'minutes': 45, 'priority': 'medium'}.
+  Tool add_task finished.
+Added task 2: review pull requests (45 minutes, medium priority).
+
+You: add task book a dentist appointment for 15 minutes low priority
+  Understood: You want a 15 minute low priority task added.
+  Plan: call add_task with {'title': 'book a dentist appointment', 'minutes': 15, 'priority': 'low'}.
+  Tool add_task finished.
+Added task 3: book a dentist appointment (15 minutes, low priority).
+
+You: remind me to call Sam at 6 pm
+  Understood: You want a reminder saved.
+  Plan: call add_reminder with {'text': 'call Sam', 'when': '6 pm'}.
+  Tool add_reminder finished.
+Reminder 1 set for 6 pm: call Sam
+
+You: note: the client call moved to Friday
+  Understood: You want a note saved.
+  Plan: call add_note with {'text': 'the client call moved to Friday'}.
+  Tool add_note finished.
+Saved note 1: the client call moved to Friday
+
+You: plan my day from 9 am to 5 pm
+  Understood: You want a plan from 9 am to 5 pm.
+  Plan: call plan_my_day with {'start': '9 am', 'end': '5 pm'}.
+  Tool plan_my_day finished.
+Here is your plan:
+  9:00 AM to 10:30 AM  write the project report
+  10:30 AM to 10:40 AM  Break
+  10:40 AM to 11:25 AM  review pull requests
+  11:25 AM to 11:40 AM  book a dentist appointment
+Focus time planned: 150 minutes. Free time left: 320 minutes.
+
+You: calculate 12 * 8 + 5
+  Understood: You want a calculation.
+  Plan: call calculate with {'expression': '12 * 8 + 5'}.
+  Tool calculate finished.
+12 * 8 + 5 = 101
+
+You: brief me
+  Understood: You asked for a briefing.
+  Plan: call briefing with no arguments.
+  Tool briefing finished.
+Briefing for Wednesday, December 16, 2026 at 02:31 PM.
+Open tasks: 3. High priority: 1.
+Start with: write the project report.
+Reminders saved: 1. Notes saved: 1.
+Here is your plan:
+  9:00 AM to 10:30 AM  write the project report
+  10:30 AM to 10:40 AM  Break
+  10:40 AM to 11:25 AM  review pull requests
+  11:25 AM to 11:40 AM  book a dentist appointment
+Focus time planned: 150 minutes. Free time left: 320 minutes.
