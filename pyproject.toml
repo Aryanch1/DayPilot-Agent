@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daypilot-agent"
+version = "1.0.0"
+description = "A Jarvis style personal assistant agent that understands plain language commands and plans your day."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aryanmouli Cherupalli" }]
+dependencies = []
+
+[project.scripts]
+daypilot = "daypilot.cli:main"
+
+[tool.setuptools]
+packages = ["daypilot"]
