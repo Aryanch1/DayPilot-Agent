@@ -23,16 +23,62 @@ DayPilot is pure Python standard library. A small brain maps each command to one
 
 If you set `DAYPILOT_AI_API_KEY` in your environment, an OpenAI compatible chat endpoint classifies commands into the same intent shape instead. The key is read from the environment only, never stored in code or on disk, every tool name the model returns is validated against an allowlist before anything runs, and any model failure falls back to the local brain. Optional settings: `DAYPILOT_AI_BASE_URL` and `DAYPILOT_AI_MODEL`.
 
-## Run it
+## Run it on your desktop
+
+You need Python 3.10 or newer. Nothing else to install, DayPilot uses only the Python standard library.
+
+Step 1, download the code:
+
+```bash
+git clone https://github.com/Aryanch1/DayPilot-Agent.git
+cd DayPilot-Agent
+```
+
+No git? On the GitHub page press Code, then Download ZIP, unzip it, and open a terminal inside that folder.
+
+Step 2, try the demo. It works fully offline, no key, no account:
+
+Windows PowerShell or Command Prompt:
+
+```powershell
+python -m daypilot --demo
+```
+
+Mac or Linux:
 
 ```bash
 python3 -m daypilot --demo
-python3 -m daypilot "add task write the report for 45 minutes high priority"
-python3 -m daypilot "plan my day from 9 am to 5 pm"
+```
+
+Step 3, use it for real, one command or a full chat session:
+
+```bash
+python -m daypilot "add task write the report for 45 minutes high priority"
+python -m daypilot "plan my day from 9 am to 5 pm"
+python -m daypilot
+```
+
+On Mac or Linux use `python3` instead of `python`. The last form opens an interactive session where you type plain language commands. Your data lives at `~/.daypilot/daypilot.json` unless you pass `--store path`. Add `--quiet` to hide the agent steps.
+
+## Use it online with a real AI model
+
+By default DayPilot runs offline with its local brain. To make an online AI model understand your commands instead, set one environment variable with your own API key. The key stays on your machine, it is never stored in code or on disk, and if the model ever fails DayPilot falls back to the local brain automatically.
+
+Windows PowerShell:
+
+```powershell
+$env:DAYPILOT_AI_API_KEY = "your key here"
+python -m daypilot
+```
+
+Mac or Linux:
+
+```bash
+export DAYPILOT_AI_API_KEY="your key here"
 python3 -m daypilot
 ```
 
-The last form opens an interactive session. Your data lives at `~/.daypilot/daypilot.json` unless you pass `--store path`. Add `--quiet` to hide the agent steps.
+Optional settings: `DAYPILOT_AI_BASE_URL` points at any OpenAI compatible chat endpoint, and `DAYPILOT_AI_MODEL` picks the model name. Every tool the model asks for is checked against an allowlist before anything runs, so the model can never run code on your machine.
 
 ## Example session
 
