@@ -21,7 +21,7 @@ Anyone who starts the day with a pile of tasks and no plan. Students, developers
 
 DayPilot is pure Python standard library. A small brain maps each command to one validated tool call. By default it runs in a clearly labelled demo mode with a local rule based brain, so it works fully offline with no model key and nothing leaves your machine.
 
-If you set `DAYPILOT_AI_API_KEY` in your environment, an OpenAI compatible chat endpoint classifies commands into the same intent shape instead. The key is read from the environment only, never stored in code or on disk, every tool name the model returns is validated against an allowlist before anything runs, and any model failure falls back to the local brain. Optional settings: `DAYPILOT_AI_BASE_URL` and `DAYPILOT_AI_MODEL`.
+If you set `GEMINI_API_KEY` in your environment, Google Gemini classifies commands into the same intent shape instead. That is the recommended way to use DayPilot. The key is read from the environment only, never stored in code or on disk, every tool name the model returns is validated against an allowlist before anything runs, and any model failure falls back to the local brain. Optional settings: `DAYPILOT_AI_BASE_URL` and `DAYPILOT_AI_MODEL`.
 
 ## Run it on your desktop
 
@@ -60,25 +60,25 @@ python -m daypilot
 
 On Mac or Linux use `python3` instead of `python`. The last form opens an interactive session where you type plain language commands. Your data lives at `~/.daypilot/daypilot.json` unless you pass `--store path`. Add `--quiet` to hide the agent steps.
 
-## Use it online with a real AI model
+## Use it online with Gemini, recommended
 
-By default DayPilot runs offline with its local brain. To make an online AI model understand your commands instead, set one environment variable with your own API key. The key stays on your machine, it is never stored in code or on disk, and if the model ever fails DayPilot falls back to the local brain automatically.
+By default DayPilot runs offline with its local brain. Better: give it a Gemini API key so Google Gemini understands your commands. Get a free key from Google AI Studio at https://aistudio.google.com/apikey then set it as an environment variable. The key stays on your machine, it is never stored in code or on disk, and if the model ever fails DayPilot falls back to the local brain automatically.
 
 Windows PowerShell:
 
 ```powershell
-$env:DAYPILOT_AI_API_KEY = "your key here"
+$env:GEMINI_API_KEY = "your key here"
 python -m daypilot
 ```
 
 Mac or Linux:
 
 ```bash
-export DAYPILOT_AI_API_KEY="your key here"
+export GEMINI_API_KEY="your key here"
 python3 -m daypilot
 ```
 
-Optional settings: `DAYPILOT_AI_BASE_URL` points at any OpenAI compatible chat endpoint, and `DAYPILOT_AI_MODEL` picks the model name. Every tool the model asks for is checked against an allowlist before anything runs, so the model can never run code on your machine.
+The default model is `gemini-3.5-flash-lite`. Optional settings: `DAYPILOT_AI_MODEL` picks another Gemini model, and `DAYPILOT_AI_BASE_URL` points at any other OpenAI compatible chat endpoint if you prefer a different provider. Never paste your real key into code, a README, or a commit. Environment variable only. Every tool the model asks for is checked against an allowlist before anything runs, so the model can never run code on your machine.
 
 ## Example session
 

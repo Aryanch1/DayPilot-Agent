@@ -2,8 +2,8 @@
 
 DayPilot runs fully offline with a local rule based brain. That is the
 clearly labelled demo mode: no model key is needed and nothing leaves
-the machine. If DAYPILOT_AI_API_KEY is set in the environment, an
-OpenAI compatible chat endpoint is asked to classify the command into
+the machine. If GEMINI_API_KEY is set in the environment, Google
+Gemini classifies is asked to classify the command into
 the same small intent shape, and any failure falls back to the local
 brain. The key is read from the environment only and is never stored.
 
@@ -151,11 +151,11 @@ class Brain:
         model: str | None = None,
         transport: Transport | None = None,
     ) -> None:
-        self.api_key = api_key if api_key is not None else os.environ.get("DAYPILOT_AI_API_KEY", "")
+        self.api_key = api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "") or os.environ.get("DAYPILOT_AI_API_KEY", "")
         self.base_url = (
-            base_url or os.environ.get("DAYPILOT_AI_BASE_URL", "https://api.openai.com/v1")
+            base_url or os.environ.get("DAYPILOT_AI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
         ).rstrip("/")
-        self.model = model or os.environ.get("DAYPILOT_AI_MODEL", "gpt-4o-mini")
+        self.model = model or os.environ.get("DAYPILOT_AI_MODEL", "gemini-3.5-flash-lite")
         self.transport = transport or _default_transport
 
     @property
